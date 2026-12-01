@@ -7,6 +7,8 @@ Step 1 of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
 clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
 (options A/B/C: search agent, RL, hybrid) plugs into this same engine next.
 
+![Pacman gameplay screenshot](Screenshot-gameplay.png)
+
 ## The algorithm (what makes it "proper")
 
 - Each ghost has **one target tile**. At a junction it picks the legal exit
@@ -26,7 +28,7 @@ clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
   with the no-dot fallback timer, eyes returning to the house after being
   eaten, fruit at 70/170 dots, and Pac-Man's 1-frame dot pause.
 
-## Run it (Lenovo P14s / Ubuntu)
+## Run it
 
 ```bash
 unzip pacman-ai.zip && cd pacman-ai
@@ -106,14 +108,3 @@ python3 train_ppo.py             # full run: 1M steps, checkpoints in models/
 python3 eval_ppo.py              # how good is it? (1-life episodes)
 ```
 
-Hardware honesty: the PPO network is tiny; the bottleneck is the Python
-envs stepping on the Grace CPU cores, so parallel envs (`--envs`) are the
-speed lever. A 2nd Spark runs a *second* training (different seed) in
-parallel — it does not split one run. RL episodes are 1 life; the search
-agent's 3,640 benchmark is a full 3-life game, so compare via dots/score
-per life, not raw totals.
-
-## Next steps
-
-C) hybrid tournament: search v2 vs PPO, same conditions — then publish to
-GitHub (`assix`) and Hugging Face (`assix-research`: model + Space demo).
