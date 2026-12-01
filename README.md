@@ -1,6 +1,6 @@
 # Pac-Man — clean-room build with faithful ghost AI
 
-First Part of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
+Pac-Man AI project: a playable Pac-Man whose ghosts use the
 **actual arcade algorithm** (from The Pac-Man Dossier / disassembly), built
 clean-room in Python.
 
