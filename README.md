@@ -2,8 +2,7 @@
 
 First Part of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
 **actual arcade algorithm** (from The Pac-Man Dossier / disassembly), built
-clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
-(options A/B/C: search agent, RL, hybrid) plugs into this same engine next.
+clean-room in Python.
 
 ![Pacman gameplay screenshot](Screenshot-gameplay.png)
 
