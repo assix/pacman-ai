@@ -1,0 +1,6 @@
+# RL training stack (DGX Spark, aarch64). The game itself only needs pygame.
+numpy>=1.26
+gymnasium>=0.29
+stable-baselines3>=2.3
+# torch: on the DGX Spark use the preinstalled/NVIDIA PyTorch if present;
+# otherwise: python3 -m pip install torch  (aarch64 wheels are published on PyPI)
