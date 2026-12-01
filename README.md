@@ -111,3 +111,30 @@ python3 train_ppo.py             # full run: 1M steps, checkpoints in models/
 python3 eval_ppo.py              # how good is it? (1-life episodes)
 ```
 
+## Tournament results (deterministic: 3 full games, 180s cap, seeds 100-102)
+
+| Agent | Avg score | Avg dots / 242 | End |
+|---|---|---|---|
+| Random | 733 | 72 | game over x3 |
+| Search v1 (lookahead) | 3,430 | 240 | |
+| Search v2 (deeper search) | 3,640 | 241 | 2 level clears |
+| PPO v1 (1-life training episodes) | 1,670 | 128 | game over x3 |
+| PPO v2 (full-game training episodes) | 2,250 | 169 | game over x3 |
+
+Reproduce: `python3 benchmark.py 180 3` — the benchmark is deterministic,
+so these numbers reproduce exactly on any machine.
+
+**The interesting finding:** PPO v1's training episodes ended at death, so
+the policy only ever saw fresh-board first-life states — its full-game
+score (1,670) almost exactly equalled its single-life score (1,643);
+lives 2-3 were out of distribution. Retraining on full-game episodes
+(death = -10, play continues) lifted the tournament score to 2,250
+(+35%) and dots to 169. The search agents still win — they play with a
+perfect simulator of the true engine; the PPO is a reactive MLP over a
+57-float observation. Closing that gap (more steps, richer observations,
+or search-distillation) is the open problem this repo leaves on the table.
+
+## Published
+
+- Code: https://github.com/assix/pacman-ai
+- Model: https://huggingface.co/assix-research/pacman-ai-ppo
