@@ -32,6 +32,8 @@ unzip pacman-ai.zip && cd pacman-ai
 python3 -m pip install -r requirements.txt   # or: sudo apt install python3-pygame
 python3 pacman.py
 ```
+![Pacman gameplay_targeting screenshot](Screenshot-Targeting-Player.png)
+
 
 Keys: **Arrows/WASD** move · **P** pause · **Q** quit · **R** reset (fresh game;
 next level after a clear) · **A** AI player on/off · **T** debug overlay (shows
