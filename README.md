@@ -1,5 +1,7 @@
 # Pac-Man — clean-room build with faithful ghost AI
 
+![Gameplay — running on the DGX Spark](Screenshot-gameplay.png)
+
 Step 1 of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
 **actual arcade algorithm** (from The Pac-Man Dossier / disassembly), built
 clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
