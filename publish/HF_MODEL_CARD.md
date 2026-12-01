@@ -13,6 +13,10 @@ pipeline_tag: reinforcement-learning
 
 ![Gameplay — the clean-room engine the PPO trains on](Screenshot-gameplay.png)
 
+![Ghost-target overlay — press T in game](Screenshot-Targeting-Player.png)
+
+In the game, press **T** to toggle this ghost-target overlay — each ghost draws a line to its live target tile.
+
 A PPO agent (Stable-Baselines3) trained to play a clean-room Pac-Man
 implementation whose ghost AI follows the arcade rules from *The Pac-Man
 Dossier* — per-ghost target tiles, junction-only decisions, no reversing,
