@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 models/checkpoints/
 .venv/
+models/ppo_smoke.zip
+publish_fix.sh
+git_cleanup.sh
+cleanup3.sh
