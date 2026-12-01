@@ -56,7 +56,7 @@ Tests cover each ghost's targeting (including both UP-bug cases), Clyde's
 - `pacman.py` — pygame front-end, all art drawn from primitives
 - `tests/test_ghosts.py` — algorithm tests
 
-## AI player (option A — built, v2)
+## AI player
 
 Press **A** in game: a search agent plays Pac-Man. Every decision it
 simulates the real engine forward for each first move (so ghost behaviour
@@ -79,7 +79,7 @@ Headless benchmarks (`python3 benchmark.py <seconds> <games>`):
 
 Code: `pacman/agents.py` (`SearchAgent` = v2, `LegacySearchAgent` = v1).
 
-## RL player (option B — built, trains on the DGX Spark)
+## RL player
 
 PPO (Stable-Baselines3) on a Gymnasium wrapper of this same engine.
 
