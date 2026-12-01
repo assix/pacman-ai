@@ -6,10 +6,6 @@ clean-room in Python.
 
 ![Pacman gameplay screenshot](Screenshot-gameplay.png)
 
-![Ghost-target overlay — press T in game](Screenshot-Targeting-Player.png)
-
-Press **T** in game to toggle the ghost-target overlay: every ghost draws a line to its current target tile. Above, in CHASE mode, Blinky's line lands exactly on Pac-Man (his target is Pac-Man's tile), Pinky's marker sits ahead of Pac-Man, and Inky's target is computed from Blinky's position.
-
 ## The algorithm (what makes it "proper")
 
 - Each ghost has **one target tile**. At a junction it picks the legal exit
