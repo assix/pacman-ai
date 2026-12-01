@@ -5,6 +5,8 @@ Step 1 of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
 clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
 (options A/B/C: search agent, RL, hybrid) plugs into this same engine next.
 
+!Screenshot-gameplay.png
+
 ## The algorithm (what makes it "proper")
 
 - Each ghost has **one target tile**. At a junction it picks the legal exit
