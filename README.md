@@ -1,15 +1,8 @@
 # Pac-Man — clean-room build with faithful ghost AI
 
-![Gameplay — running on the DGX Spark](Screenshot-gameplay.png)
-
-![Ghost-target overlay — press T in game](Screenshot-Targeting-Player.png)
-
-Press **T** in game to toggle the ghost-target overlay: every ghost draws a line to its current target tile. Above, in CHASE mode, Blinky's line lands exactly on Pac-Man (his target is Pac-Man's tile), Pinky's marker sits ahead of Pac-Man, and Inky's target is computed from Blinky's position.
-
-Step 1 of the Pac-Man AI project: a playable Pac-Man whose ghosts use the
+Pac-Man AI project: a playable Pac-Man whose ghosts use the
 **actual arcade algorithm** (from The Pac-Man Dossier / disassembly), built
-clean-room in Python — no Namco ROM, sprites, or sounds. The AI/ML player
-(options A/B/C: search agent, RL, hybrid) plugs into this same engine next.
+clean-room in Python.
 
 ![Pacman gameplay screenshot](Screenshot-gameplay.png)
 
@@ -43,6 +36,8 @@ unzip pacman-ai.zip && cd pacman-ai
 python3 -m pip install -r requirements.txt   # or: sudo apt install python3-pygame
 python3 pacman.py
 ```
+![Pacman gameplay_targeting screenshot](Screenshot-Targeting-Player.png)
+
 
 Keys: **Arrows/WASD** move · **P** pause · **Q** quit · **R** reset (fresh game;
 next level after a clear) · **A** AI player on/off · **T** debug overlay (shows
@@ -67,7 +62,7 @@ Tests cover each ghost's targeting (including both UP-bug cases), Clyde's
 - `pacman.py` — pygame front-end, all art drawn from primitives
 - `tests/test_ghosts.py` — algorithm tests
 
-## AI player (option A — built, v2)
+## AI player
 
 Press **A** in game: a search agent plays Pac-Man. Every decision it
 simulates the real engine forward for each first move (so ghost behaviour
@@ -90,7 +85,7 @@ Headless benchmarks (`python3 benchmark.py <seconds> <games>`):
 
 Code: `pacman/agents.py` (`SearchAgent` = v2, `LegacySearchAgent` = v1).
 
-## RL player (option B — built, trains on the DGX Spark)
+## RL player
 
 PPO (Stable-Baselines3) on a Gymnasium wrapper of this same engine.
 
